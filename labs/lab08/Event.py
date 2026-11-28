@@ -2,7 +2,7 @@ class Event:
     def __init__(self, day, time, location):
         self.day = day
         self.time = time
-        self.location = location 
+        self.location = location.upper()
 
     def __eq__(self, rhs):
         if not isinstance(rhs, Event):
