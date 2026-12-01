@@ -26,7 +26,37 @@ def insertionSort(aList):
 
         aList[position] = currentvalue #updates alist with current vlaue so smaller is in the front and larger is in the back
 
+#bubble sort 
 
+def bubbleSort(aList):
+    for passnum in range(len(aList)-1, -1, -1):
+        for i in range(passnum):
+            if aList[i] > aList[i+1]:
+                aList[i], aList[i+1] = aList[i+1], aList[i]
+
+#selection sort 
+
+def selectionSort(aList):
+    for fillslot in range(len(aList)-1, -1, -1):
+        posOfMax = 0
+        for location in range(1, fillslot + 1):
+            if aList[location] > aList[posOfMax]:
+                posOfMax = location 
+
+        temp = aList[fillslot]
+        aList[fillslot] = aList[posOfMax]
+        aList[posOfMax] = aList[fillslot]
+
+def insertionSort(aList):
+    for index in range(1, len(aList)):
+        currentvalue = aList[index]
+        position = index 
+
+        while position > 0 and aList[position - 1] > currentvalue:  #if the value on the left is greater than right 
+            aList[position] = aList[position - 1] #right takes value of greater left 
+            position = position - 1 
+
+        aList[position] = currentvalue #left takes value of smaller right 
 
 #nodes and linked lists 
 
@@ -127,8 +157,9 @@ def mergesort(alist):
     k = 0 #index for alist 
 
 
+    #comparing both halves once its done 
     while i < len(lefthalf) and j < len(righthalf): #compare both halves here 
-        if lefthalf[i] <= righthalf[j]: #if first half index is less than 
+        if lefthalf[i] <= righthalf[j]: #if first half index is less than the second half index 
             i = i + 1 #keep searching 
         else:
             alist[k] = righthalf[j]  
@@ -192,11 +223,37 @@ def partition(alist, first, last):
         if rightmark < leftmark:
             done = True 
         else:
-            temp = alist[leftmark]
-            alist[leftmark] = alist[rightmark]
+            temp = alist[first]
+            alist[first] = alist[rightmark]
             alist[rightmark] = temp 
 
+    return rightmark 
 
+
+def partition(alist, first, last):
+    pivotvalue = alist[first]
+    
+    leftmark = first + 1
+    rightmark = last 
+
+    done = False 
+    while not done:
+
+        while leftmark <= rightmark and alist[leftmark] <= pivotvalue:
+            leftmark += 1
+
+        while rightmark >= leftmark and alist[rightmark] >= pivotvalue:
+            rightmark -= 1
+
+        if rightmark < leftmark:
+            done = True 
+
+        else:
+            temp = alist[first]
+            alist[first] = alist[rightmark]
+            alist[rightmark] = temp 
+
+    return rightmark 
 
 
 def quicksort(alist): 
@@ -276,7 +333,7 @@ def mergesort(alist):
             j += 1
         k += 1
 
-    while i < len(lasthalf):
+    while i < len(lefthalf):
         alist[k] = lefthalf[i] 
         j += 1
         k += 1
@@ -341,6 +398,7 @@ def partition(alist, first, last):
         temp = alist[leftmark]
         alist[leftmark] = alist[rightmark]
         alist[rightmark] = temp 
+
 
 
 

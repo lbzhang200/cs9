@@ -1,0 +1,515 @@
+---
+title: "PSTAT 10 Final: Coding Practice Set"
+author: "Leo Zhang"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+library(palmerpenguins)
+```
+
+**How to use this:** type every answer yourself (no copy-paste) in the empty chunks, run each chunk with Cmd/Ctrl+Shift+Enter, and only open `PSTAT10_Coding_Solutions.Rmd` after you've tried. Predict the output *before* you run, since that's exactly the MCQ skill. Redo any problem you needed the solution for 2 days later.
+
+Packages: `tidyverse` and `palmerpenguins`. Install once in the Console if needed: `install.packages(c("tidyverse", "palmerpenguins"))`.
+
+
+# Part 1: Vectors and data types
+
+Warm-up. Goal: type these without looking anything up.
+
+**Problem 1.** Create `scores <- c(8, 7, 8, 10, 5)` for Bob, Alice, Alex, Juan, Amy. Name each score with the student's name, then print `scores`.
+
+```{r p1}
+# your code here
+```
+
+**Problem 2.** Find the mean score two ways (`mean()` and `sum()/length()`), and the median.
+
+```{r p2}
+# your code here
+```
+
+**Problem 3.** Get Alice's score two ways (by position and by name). Then get Amy's and Alice's scores, in that order. Then everyone except Amy.
+
+```{r p3}
+# your code here
+```
+
+**Problem 4.** Which students scored above the mean? Print their names only. How many scored at least 8? Is anyone perfect (10)? Is everyone passing (>= 5)?
+
+```{r p4}
+# your code here
+```
+
+**Problem 5.** Predict, then check, the type of each: `c(1, "8", 5)`, `c(TRUE, 2L)`, `c(1.5, TRUE)`, `c("a", NA)`. Use `typeof()`.
+
+```{r p5}
+# your code here
+```
+
+**Problem 6.** Build these three vectors using only `:`, `seq()` or `rep()` (no typing out every number): (a) `5 10 15 ... 50`, (b) `"A" "A" "B" "B" "C" "C"`, (c) `1 2 3 1 2 3 1 2 3`, (d) 9 evenly spaced numbers from 0 to 2.
+
+```{r p6}
+# your code here
+```
+
+**Problem 7.** Let `x <- (5:10)^2`. Print `x`, `log(x)` rounded to 2 decimals, `x + 6`, and `diff(x)`.
+
+```{r p7}
+# your code here
+```
+
+**Problem 8.** Replace the 3rd element of `x` with 0, then replace every value over 60 with `NA`. Print `x` and its mean ignoring NAs.
+
+```{r p8}
+# your code here
+```
+
+# Part 2: Matrices, arrays, factors, strings
+
+**Problem 9.** Create a 3x4 matrix `M` of 1:12 filled **by row**. Print it, its dimensions, the element in row 2 col 3, the whole 3rd column, and rows 1 and 3 without column 2.
+
+```{r p9}
+# your code here
+```
+
+**Problem 10.** Give `M` row names `r1 r2 r3` and column names `Q1`..`Q4` (use `paste0`). Print `M["r2", "Q4"]`. Then compute row sums and column means with `apply()`.
+
+```{r p10}
+# your code here
+```
+
+**Problem 11.** Make `mx <- matrix(1:17, 4, 5)` (note the recycling warning). Subset it to get the 2x3 matrix with rows `1 5 17` and `4 8 3`. Then set every entry > 10 to 0.
+
+```{r p11}
+# your code here
+```
+
+**Problem 12.** Use `rbind()` to add a row `c(0, 0, 0, 0)` to `M`, and `cbind()` to add a column of row totals. Print the result.
+
+```{r p12}
+# your code here
+```
+
+**Problem 13.** Create `A <- array(1:24, dim = c(2, 3, 4))`. Print layer 2, the element at row 2 col 1 layer 4, and the sum of each layer using `apply(A, 3, sum)`.
+
+```{r p13}
+# your code here
+```
+
+**Problem 14.** `sizes <- c("M", "S", "L", "M", "M", "S")`. Make it an ordered factor with levels S < M < L. Print levels, a frequency table, and which entries are bigger than "S".
+
+```{r p14}
+# your code here
+```
+
+**Problem 15.** With `s <- "Principles of Data Science"`: count characters, extract "Data" with `substr()`, replace the first "e" with "E" and then all of them, split into words, and make it upper case.
+
+```{r p15}
+# your code here
+```
+
+**Problem 16.** Which position is "California" in `state.name`? Print the abbreviations of the first 3 months and every state name longer than 12 characters.
+
+```{r p16}
+# your code here
+```
+
+# Part 3: Lists and data frames
+
+**Problem 17.** Build a list `hw` with elements `name = "Leo"`, `scores = c(9, 7, 10)`, and `info = list(course = "PSTAT 10", units = 4)`. Print `hw$scores[2]`, the course two different ways, and the class of `hw["scores"]` vs `hw[["scores"]]`.
+
+```{r p17}
+# your code here
+```
+
+**Problem 18.** Add an element `late = FALSE` to `hw`, change the units to 5, and print `length(hw)` and `names(hw)`.
+
+```{r p18}
+# your code here
+```
+
+**Problem 19.** Create a data frame `students` with columns `name` (Ana, Ben, Cal, Dee, Eli), `major` (Stats, CS, Stats, Math, CS), `gpa` (3.6, 3.1, NA, 3.9, 2.8). Print `str()`, its dimensions, and the `gpa` column.
+
+```{r p19}
+# your code here
+```
+
+**Problem 20.** Using base R only: (a) mean GPA ignoring NAs, (b) rows with GPA above 3.5 (drop NAs), (c) names of Stats majors, (d) which row has the missing GPA.
+
+```{r p20}
+# your code here
+```
+
+**Problem 21.** Add a column `honors` that is "yes" when GPA >= 3.5 and "no" otherwise (use `ifelse`). What happens to the NA row? Then write `students` to `students.csv` without row names and read it back in.
+
+```{r p21}
+# your code here
+```
+
+**Problem 22.** Show the special values: compute `100/0`, `Inf - Inf`, `0/0`, `is.na(c(1, NA, NaN))`, `x <- c(); is.null(x)`.
+
+```{r p22}
+# your code here
+```
+
+# Part 4: EDA and base R plots (penguins)
+
+Uses `library(palmerpenguins)`. Run `install.packages("palmerpenguins")` once in the Console if needed.
+
+**Problem 23.** Load penguins. How many rows and columns? What type is each column? How many NAs are in `bill_length_mm`? In the whole data frame?
+
+```{r p23}
+# your code here
+```
+
+**Problem 24.** Counts and proportions of each species (round proportions to 3 decimals). Then a 5-number summary, SD, and IQR of `body_mass_g`.
+
+```{r p24}
+# your code here
+```
+
+**Problem 25.** Make a 2x2 grid with: a histogram of flipper length, a density-scale histogram of bill depth, a bar plot of island counts, and side-by-side boxplots of body mass by species. Give every plot a title and axis labels.
+
+```{r p25}
+# your code here
+```
+
+**Problem 26.** Scatterplot of bill length (x) vs flipper length (y). In a comment, describe the relationship in one sentence.
+
+```{r p26}
+# your code here
+```
+
+**Problem 27.** Mean body mass for each species using base R: loop over `levels(penguins$species)` and store results in a named vector.
+
+```{r p27}
+# your code here
+```
+
+# Part 5: Control flow and functions
+
+**Problem 28.** Write `sign_of(x)` that returns "positive", "negative", or "zero" using if / else if / else. Test it on -5, 0, 3.
+
+```{r p28}
+# your code here
+```
+
+**Problem 29.** Now do the same for a whole vector `c(-2, 0, 4, 7, -1)` in ONE line with nested `ifelse()`.
+
+```{r p29}
+# your code here
+```
+
+**Problem 30.** Use a `for` loop to build a table of logarithms of 1 to 10 in a pre-allocated vector, name it 1:10, and print rounded to 3. Then show the one-line vectorized way.
+
+```{r p30}
+# your code here
+```
+
+**Problem 31.** Sum of 1 to 100 three ways: a `for` loop, a `while` loop, and a `repeat` loop with `break`. Check all equal `sum(1:100)`.
+
+```{r p31}
+# your code here
+```
+
+**Problem 32.** Print every number from 1 to 30 divisible by 3 or 5, skipping others with `next`.
+
+```{r p32}
+# your code here
+```
+
+**Problem 33.** Write `f_to_c(temp_F)` and `c_to_f(temp_C)`. Check `f_to_c(82)`, and check that `c_to_f(f_to_c(98.6))` gives back 98.6. Does `f_to_c(c(32, 212))` work on a vector?
+
+```{r p33}
+# your code here
+```
+
+**Problem 34.** Write `summarize_vec(x, digits = 2)` that returns a named vector of mean, median, SD, min, max (ignoring NAs), rounded to `digits`. Test on `penguins$bill_length_mm` with default and with `digits = 0`.
+
+```{r p34}
+# your code here
+```
+
+**Problem 35.** Write `is_even(n)` using `%%`, then use it with `sapply()` on 1:10 (or just call it on 1:10 directly since it's vectorized).
+
+```{r p35}
+# your code here
+```
+
+# Part 6: Probability and simulation
+
+Always `set.seed()` first so your answers are reproducible.
+
+**Problem 36.** Simulate 10, 100, 10,000 fair coin flips with `sample()`. Print the proportion of heads each time. What do you notice?
+
+```{r p36}
+# your code here
+```
+
+**Problem 37.** Running proportion plot: flip a coin 1000 times (1 = H), compute the proportion of heads after each flip with `cumsum(flips) / (1:1000)`, and plot it as a line with a horizontal line at 0.5.
+
+```{r p37}
+# your code here
+```
+
+**Problem 38.** Estimate P(double) when rolling two dice by simulating 100,000 rolls. Compare to the exact 1/6.
+
+```{r p38}
+# your code here
+```
+
+**Problem 39.** Estimate P(sum of two dice = 7) and P(sum >= 10) by simulation (reuse `d1`, `d2`). Exact answers: 6/36 and 6/36.
+
+```{r p39}
+# your code here
+```
+
+**Problem 40.** Card game pmf: win $1 for a heart that's not an ace (12 cards), $5 for any ace (4), $10 for the king of spades (1), $0 otherwise (35). Compute E(X), Var(X), SD(X) and the cdf with `cumsum`. What is F(7) = P(X <= 7)?
+
+```{r p40}
+# your code here
+```
+
+**Problem 41.** Simulate 10,000 plays of the card game using `sample(values, 10000, replace = TRUE, prob = p)`. Compare the simulated mean and proportions to the theory.
+
+```{r p41}
+# your code here
+```
+
+**Problem 42.** Draw 2 cards without replacement from a deck built as `deck <- rep(c("heart","spade","club","diamond"), each = 13)`. Estimate P(first heart and second spade) with 50,000 simulations. Exact = (13/52)(13/51).
+
+```{r p42}
+# your code here
+```
+
+# Part 7: Named distributions (d/p/q/r)
+
+**Problem 43.** X ~ Binom(10, 1/4). Compute P(X = 4) with the formula using `choose()` and with `dbinom`. Print the whole pmf for 0:10 rounded to 3 and plot it with `type = "h"`.
+
+```{r p43}
+# your code here
+```
+
+**Problem 44.** Same X. Compute P(X <= 4), P(X < 4), P(X > 4), P(X >= 4), and P(4 <= X <= 8), each with `pbinom` (and check one with `sum(dbinom(...))`). Also E(X), Var(X), SD(X).
+
+```{r p44}
+# your code here
+```
+
+**Problem 45.** A Gallup survey says 25% of Americans are obese. Pick 4 people. P(exactly 1 obese)? P(at least 1)? Simulate 10,000 groups with `rbinom` and compare.
+
+```{r p45}
+# your code here
+```
+
+**Problem 46.** Bus every 10 minutes; wait X ~ Unif(0, 10). P(X <= 5), P(5 <= X <= 7), P(X > 6), the mean wait, and the 90th percentile wait.
+
+```{r p46}
+# your code here
+```
+
+**Problem 47.** IQ ~ N(100, 15). P(IQ < 85), P(IQ > 130), P(90 < IQ < 120), the 95th percentile, and the IQ cutting off the bottom 2.5%.
+
+```{r p47}
+# your code here
+```
+
+**Problem 48.** Check the 68-95-99.7 rule with `pnorm` on N(0,1). Then convert to z-scores: what is the z for IQ 130, and does `pnorm(z)` match `pnorm(130, 100, 15)`?
+
+```{r p48}
+# your code here
+```
+
+**Problem 49.** Plot the N(0,1) density and its cdf side by side using `seq(-3, 3, by = 0.01)`. Add a dashed line at height 0.15 on the cdf. Then plot three normal densities with mean 1 and SD 0.5, 1, 1.5 on one plot using `curve(..., add = TRUE)`.
+
+```{r p49}
+# your code here
+```
+
+**Problem 50.** Generate 500 draws from N(50, 10) and from Unif(0, 100) (seed 6). For each, make a histogram and a QQ plot with `qqnorm` + `qqline`. Which looks normal?
+
+```{r p50}
+# your code here
+```
+
+**Problem 51.** Is penguin bill depth normal? Make a QQ plot and comment.
+
+```{r p51}
+# your code here
+```
+
+# Part 8: Sampling distributions and the CLT
+
+**Problem 52.** Population: 88% of 1,000,000 adults support solar. Build it with `rep()`. Draw ONE sample of 1000 without replacement and compute p-hat.
+
+```{r p52}
+# your code here
+```
+
+**Problem 53.** Repeat that 2000 times with `replicate()` to build a simulated sampling distribution of p-hat. Plot a histogram, and report its mean and SD. Compare SD to sqrt(p(1-p)/n).
+
+```{r p53}
+# your code here
+```
+
+**Problem 54.** CLT with dice: one die roll is uniform on 1..6 (mean 3.5, SD 1.708). Simulate 5000 sample means for n = 1, 5, 30 and plot histograms side by side. What happens to shape and spread?
+
+```{r p54}
+# your code here
+```
+
+**Problem 55.** For n = 30 from the previous problem, compare the SD of the simulated means to the theoretical standard error sigma/sqrt(n).
+
+```{r p55}
+# your code here
+```
+
+**Problem 56.** A skewed population: exponential with mean 2 (`rexp(n, rate = 0.5)`). Show a histogram of 5000 raw draws, then of 5000 means of samples of size 40. Overlay `dnorm(x, 2, 2/sqrt(40))` on the second with `curve(add = TRUE)` (use `probability = TRUE`).
+
+```{r p56}
+# your code here
+```
+
+# Part 9: ggplot2
+
+Uses `library(tidyverse)` (or `library(ggplot2)` + `library(dplyr)`). Datasets: `penguins`, `mpg`, `starwars`.
+
+**Problem 57.** Scatterplot of `bill_length_mm` vs `flipper_length_mm` from penguins, points colored by species (mapped), with a title, axis labels with units, and `theme_minimal()`.
+
+```{r p57}
+# your code here
+```
+
+**Problem 58.** Same plot but ALL points set to "firebrick", size 2, plus a single `geom_smooth(method = "lm")` trend line in black. Then write the version where color is mapped in `ggplot()` and the smooth makes one line per species. Explain the difference in a comment.
+
+```{r p58}
+# your code here
+```
+
+**Problem 59.** Histogram of `body_mass_g` with 20 bins, and side-by-side boxplots of body mass by species. Label everything.
+
+```{r p59}
+# your code here
+```
+
+**Problem 60.** Bar chart of how many penguins are on each island using `geom_bar()`. Then make the SAME chart with `geom_col()` by first computing counts with `count()`.
+
+```{r p60}
+# your code here
+```
+
+**Problem 61.** Top 5 tallest starwars characters as a horizontal bar chart, bars ordered by height (use `slice_max` and `reorder`).
+
+```{r p61}
+# your code here
+```
+
+# Part 10: dplyr data transformation
+
+**Problem 62.** From `mpg`: keep only `manufacturer`, `model`, `year`, `hwy`; sort by `hwy` descending; show the top 5 rows.
+
+```{r p62}
+# your code here
+```
+
+**Problem 63.** From `mpg`: cars from 2008 with `hwy` above 30, OR any `class == "compact"` Toyota. Two separate filters. How many rows each?
+
+```{r p63}
+# your code here
+```
+
+**Problem 64.** Add a column `hwy_kpl` = hwy * 0.425 (km per liter) and `efficient` = "yes" if hwy >= 30 else "no" (use `if_else`). Count how many are efficient.
+
+```{r p64}
+# your code here
+```
+
+**Problem 65.** Average highway and city mpg plus number of cars, by `class`, sorted by average hwy (highest first).
+
+```{r p65}
+# your code here
+```
+
+**Problem 66.** Recode `drv` ("f", "r", "4") into `drive` = "front", "rear", "four-wheel" with `case_when()`. Then also try it WITHOUT one of the conditions and no `.default` and use `count()` to spot the NAs.
+
+```{r p66}
+# your code here
+```
+
+**Problem 67.** starwars: for each species with at least 3 characters, the count and mean height (ignore NA heights). Drop NA species. Sort by mean height.
+
+```{r p67}
+# your code here
+```
+
+**Problem 68.** starwars: the 3 heaviest characters (`slice_max`), the 3 shortest (`slice_min`), and rename `mass` to `mass_kg` showing name and mass_kg only.
+
+```{r p68}
+# your code here
+```
+
+**Problem 69.** Historic buildings: given `list_of_historic <- c("Cheadle Hall", "North Hall", "Broida Hall")` and the small tibble below, create `historic` with `if_else` + `%in%`, then compare mean energy use.
+
+```{r p69}
+# your code here
+```
+
+# Part 11: Pivoting and joins
+
+**Problem 70.** Build the transit data below, pivot it longer into `mode`, `year` (numeric!), `n`, and plot trips over time with one colored line per mode.
+
+```{r p70}
+# your code here
+```
+
+**Problem 71.** Pivot `transit_long` back wider two ways: one row per mode (years as columns), and one row per year (modes as columns). With the second, add a `total` column across modes.
+
+```{r p71}
+# your code here
+```
+
+**Problem 72.** Use `pivot_longer(cols = starts_with("bill"), ...)` on penguins (just species + the two bill columns) to get columns `measure` and `mm`, then make side-by-side boxplots of `mm` by species, colored by measure.
+
+```{r p72}
+# your code here
+```
+
+**Problem 73.** With `x <- tibble(id = c(1, 2, 3), value_x = c("x1", "x2", "x3"))` and `y <- tibble(id = c(1, 2, 4), value_y = c("y1", "y2", "y4"))`, run all five joins and predict the output BEFORE running each.
+
+```{r p73}
+# your code here
+```
+
+**Problem 74.** Case study: join zones onto buildings (key names differ: `building` vs `bldg_name`, use `join_by`), then mean energy by zone. Which building has no zone? Find it with `anti_join`.
+
+```{r p74}
+# your code here
+```
+
+# Part 12: Mixed challenge (exam-style)
+
+These combine several topics, like the hardest MCQs.
+
+**Problem 75.** Write `binom_sim(n, p, reps)` that simulates `reps` binomial counts with `rbinom`, and returns a data frame with columns `x`, `simulated` (proportion), `theory` (dbinom) for x = 0..n. Test with n = 6, p = 0.3, reps = 10000, and plot both with ggplot (points for theory, columns for simulated).
+
+```{r p75}
+# your code here
+```
+
+**Problem 76.** penguins: for each species and sex (drop NA sex), the mean bill length and the proportion of penguins heavier than 4500 g. Then pivot so each species is one row with a column per sex for mean bill length.
+
+```{r p76}
+# your code here
+```
+
+**Problem 77.** Flipper length of Gentoo penguins is roughly normal. Estimate its mean and SD from the data, then use `pnorm` to estimate the proportion over 220 mm, and compare to the actual proportion in the data.
+
+```{r p77}
+# your code here
+```
