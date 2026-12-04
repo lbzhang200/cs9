@@ -25,7 +25,9 @@ Warm-up. Goal: type these without looking anything up.
 **Problem 1.** Create `scores <- c(8, 7, 8, 10, 5)` for Bob, Alice, Alex, Juan, Amy. Name each score with the student's name, then print `scores`.
 
 ```{r p1}
-# your code here
+scores <- c(8, 7, 8, 10, 5)
+names(scores) <- c("Bob", "Alice", "Alex", "Juan", "Amy")
+scores 
 ```
 
 **Problem 2.** Find the mean score two ways (`mean()` and `sum()/length()`), and the median.
